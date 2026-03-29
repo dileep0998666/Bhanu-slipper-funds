@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🩴 Save Bhanu's Feet – The Slipper Crisis of Room 807</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  :root{--yellow:#FFE600;--red:#FF2D2D;--dark:#1a1a1a;--cream:#FFF8E7;--orange:#FF6B00;--green:#00C853;--blue:#1565C0;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--cream);font-family:'Comic Neue',cursive;overflow-x:hidden;}
+
+  .ticker-wrap{background:var(--red);color:var(--yellow);padding:8px 0;overflow:hidden;font-family:'Bangers',cursive;font-size:1.1rem;letter-spacing:2px;}
+  .ticker{display:inline-block;white-space:nowrap;animation:ticker 24s linear infinite;}
+  @keyframes ticker{0%{transform:translateX(100vw)}100%{transform:translateX(-100%)}}
+
+  .hero{background:var(--yellow);border-bottom:6px solid var(--dark);padding:40px 20px 30px;text-align:center;position:relative;overflow:hidden;}
+  .hero::before{content:"🩴🩴🩴🩴🩴🩴🩴🩴🩴🩴🩴🩴🩴🩴🩴🩴";position:absolute;top:10px;left:0;right:0;font-size:1.5rem;opacity:.12;letter-spacing:6px;pointer-events:none;}
+  .emergency-badge{background:var(--red);color:white;font-family:'Bangers',cursive;font-size:1rem;letter-spacing:3px;padding:6px 20px;display:inline-block;border-radius:4px;margin-bottom:16px;animation:pulse 1.5s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  .hero h1{font-family:'Bangers',cursive;font-size:clamp(2.4rem,8vw,5rem);color:var(--dark);line-height:1.05;letter-spacing:2px;}
+  .hero h1 span{color:var(--red);}
+  .hero-sub{font-family:'Permanent Marker',cursive;font-size:1.1rem;color:var(--dark);margin-top:10px;opacity:.75;}
+
+  .live-banner{background:var(--dark);color:var(--yellow);text-align:center;padding:14px 20px;font-family:'Bangers',cursive;font-size:1.2rem;letter-spacing:2px;display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;}
+  .live-dot{width:12px;height:12px;background:var(--green);border-radius:50%;display:inline-block;animation:blink 1s infinite;}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+  .photo-section{display:flex;justify-content:center;padding:30px 20px;background:white;border-bottom:4px dashed var(--dark);}
+  .photo-card{background:white;border:4px solid var(--dark);border-radius:8px;padding:16px;max-width:310px;width:100%;box-shadow:8px 8px 0 var(--dark);position:relative;transform:rotate(-2deg);transition:transform .3s;}
+  .photo-card:hover{transform:rotate(0deg) scale(1.03);}
+  .photo-card img{width:100%;border-radius:4px;border:2px solid #ccc;display:block;}
+  .photo-caption{font-family:'Permanent Marker',cursive;text-align:center;margin-top:10px;font-size:.95rem;color:var(--dark);}
+  .photo-sticker{position:absolute;top:-18px;right:-18px;background:var(--red);color:white;border-radius:50%;width:72px;height:72px;display:flex;align-items:center;justify-content:center;font-family:'Bangers',cursive;font-size:.78rem;text-align:center;line-height:1.2;border:3px solid var(--dark);transform:rotate(12deg);}
+
+  .content{max-width:720px;margin:0 auto;padding:30px 20px;}
+  .section-title{font-family:'Bangers',cursive;font-size:2rem;letter-spacing:2px;color:var(--dark);border-bottom:4px solid var(--yellow);padding-bottom:6px;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:14px;margin:20px 0 36px;}
+  .stat-card{background:var(--dark);color:var(--yellow);border-radius:8px;padding:18px 12px;text-align:center;box-shadow:4px 4px 0 var(--orange);transition:transform .2s;}
+  .stat-card:hover{transform:translateY(-4px);}
+  .stat-num{font-family:'Bangers',cursive;font-size:2.2rem;display:block;line-height:1;}
+  .stat-label{font-size:.78rem;opacity:.8;margin-top:4px;display:block;}
+
+  .story-box{background:white;border:3px solid var(--dark);border-radius:10px;padding:24px;box-shadow:6px 6px 0 var(--yellow);margin-bottom:30px;line-height:1.75;font-size:1.05rem;}
+  .story-box p{margin-bottom:14px;}
+  .story-box p:last-child{margin-bottom:0;}
+  .hl{background:var(--yellow);padding:2px 6px;border-radius:3px;font-weight:700;}
+
+  .witnesses{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px;margin-bottom:30px;}
+  .witness-card{background:white;border:3px solid var(--dark);border-radius:10px;padding:18px;box-shadow:5px 5px 0 var(--dark);}
+  .witness-card h4{font-family:'Bangers',cursive;font-size:1.3rem;letter-spacing:1px;margin-bottom:6px;}
+  .witness-card p{font-style:italic;font-size:.9rem;color:#555;line-height:1.5;}
+  .witness-card .role{font-size:.78rem;background:var(--yellow);display:inline-block;padding:2px 8px;border-radius:4px;margin-bottom:8px;font-weight:700;font-style:normal;}
+
+  .bet-table{width:100%;border-collapse:collapse;margin:16px 0 30px;font-size:.95rem;}
+  .bet-table th{background:var(--dark);color:var(--yellow);font-family:'Bangers',cursive;padding:10px 14px;text-align:left;letter-spacing:1px;font-size:1rem;}
+  .bet-table td{padding:10px 14px;border-bottom:2px solid #ddd;}
+  .bet-table tr:nth-child(even) td{background:#fff5f5;}
+  .loss{color:var(--red);font-weight:700;}
+  .win{color:var(--green);font-weight:700;}
+
+  .progress-section{background:var(--dark);color:white;border-radius:12px;padding:26px;margin-bottom:30px;border:3px solid var(--yellow);box-shadow:6px 6px 0 var(--yellow);}
+  .progress-title{font-family:'Bangers',cursive;font-size:1.5rem;color:var(--yellow);margin-bottom:16px;letter-spacing:2px;}
+  .progress-bar-bg{background:#333;border-radius:999px;height:34px;overflow:hidden;border:2px solid #555;margin-bottom:10px;}
+  .progress-bar-fill{background:linear-gradient(90deg,var(--orange),var(--yellow));height:100%;border-radius:999px;transition:width 2s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-family:'Bangers',cursive;font-size:1rem;color:var(--dark);min-width:48px;}
+  .progress-meta{display:flex;justify-content:space-between;font-size:.85rem;opacity:.7;}
+
+  .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin-bottom:30px;}
+  .tier{border:3px solid var(--dark);border-radius:10px;padding:18px 14px;text-align:center;background:white;box-shadow:5px 5px 0 var(--dark);transition:transform .2s;cursor:pointer;}
+  .tier:hover{transform:translateY(-5px);background:#fffbe6;}
+  .tier-emoji{font-size:2.2rem;display:block;margin-bottom:6px;}
+  .tier-amount{font-family:'Bangers',cursive;font-size:1.6rem;color:var(--red);display:block;}
+  .tier-name{font-weight:700;font-size:.9rem;margin:4px 0 6px;display:block;color:var(--dark);}
+  .tier-desc{font-size:.8rem;color:#555;line-height:1.4;}
+
+  .donate-btn{display:block;width:100%;padding:20px;background:var(--red);color:white;font-family:'Bangers',cursive;font-size:2rem;letter-spacing:3px;text-align:center;border:4px solid var(--dark);border-radius:10px;cursor:pointer;box-shadow:6px 6px 0 var(--dark);margin-bottom:14px;transition:all .2s;text-transform:uppercase;}
+  .donate-btn:hover{background:var(--orange);transform:translateY(-3px);box-shadow:9px 9px 0 var(--dark);}
+  .donate-btn:active{transform:translateY(2px);box-shadow:3px 3px 0 var(--dark);}
+
+  /* donors list */
+  .donors-list{background:#f9f9f9;border:2px solid #ddd;border-radius:10px;padding:16px;max-height:300px;overflow-y:auto;}
+  .donor-item{padding:10px 12px;border-bottom:1px solid #eee;}
+  .donor-item:last-child{border-bottom:none;}
+  .donor-row{display:flex;justify-content:space-between;align-items:center;}
+  .donor-name{font-weight:700;}
+  .donor-amount{font-family:'Bangers',cursive;font-size:1.1rem;color:var(--green);}
+  .donor-msg{font-size:.82rem;color:#666;font-style:italic;margin-top:3px;}
+  .donor-time{font-size:.72rem;color:#bbb;margin-top:2px;}
+  .empty-donors{text-align:center;padding:30px;color:#aaa;font-size:.9rem;}
+
+  /* MODAL */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;}
+  .modal-overlay.active{display:flex;}
+  .modal{background:white;border:4px solid var(--dark);border-radius:16px;max-width:480px;width:100%;box-shadow:10px 10px 0 var(--dark);overflow:hidden;animation:modalPop .3s cubic-bezier(.175,.885,.32,1.275);max-height:92vh;overflow-y:auto;}
+  @keyframes modalPop{from{transform:scale(.7) rotate(-3deg);opacity:0}to{transform:scale(1) rotate(0deg);opacity:1}}
+  .modal-header{background:var(--yellow);padding:20px 24px 16px;border-bottom:3px solid var(--dark);display:flex;justify-content:space-between;align-items:flex-start;}
+  .modal-header h2{font-family:'Bangers',cursive;font-size:1.8rem;letter-spacing:2px;color:var(--dark);line-height:1.1;}
+  .modal-close{background:var(--red);color:white;border:2px solid var(--dark);border-radius:50%;width:34px;height:34px;font-size:1.2rem;cursor:pointer;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:10px;}
+  .modal-body{padding:24px;}
+
+  .tabs{display:flex;border:2px solid var(--dark);border-radius:8px;overflow:hidden;margin-bottom:20px;}
+  .tab-btn{flex:1;padding:10px;background:#f5f5f5;border:none;font-family:'Bangers',cursive;font-size:1rem;letter-spacing:1px;cursor:pointer;transition:background .2s;}
+  .tab-btn.active{background:var(--dark);color:var(--yellow);}
+
+  .upi-section{text-align:center;}
+  .qr-frame{background:#f9f9f9;border:3px dashed #ccc;border-radius:12px;padding:20px;margin-bottom:16px;}
+  .qr-inner{width:190px;height:190px;margin:0 auto 10px;background:white;border:2px solid #ddd;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .upi-id-box{font-family:'Permanent Marker',cursive;font-size:1.1rem;color:var(--dark);background:var(--yellow);padding:8px 16px;border-radius:6px;display:inline-block;margin-bottom:10px;border:2px solid var(--dark);}
+  .upi-note{font-size:.83rem;color:#777;line-height:1.6;}
+
+  .form-group{margin-bottom:16px;}
+  .form-group label{display:block;font-weight:700;margin-bottom:6px;font-size:.9rem;}
+  .form-group input,.form-group textarea{width:100%;padding:10px 14px;border:2px solid var(--dark);border-radius:8px;font-family:'Comic Neue',cursive;font-size:1rem;background:#fffdf7;}
+  .form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--orange);box-shadow:3px 3px 0 var(--yellow);}
+  .amount-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;}
+  .amount-pill{padding:9px;border:2px solid var(--dark);border-radius:8px;background:white;font-family:'Bangers',cursive;font-size:1.1rem;cursor:pointer;text-align:center;transition:all .15s;}
+  .amount-pill:hover,.amount-pill.selected{background:var(--yellow);box-shadow:3px 3px 0 var(--dark);}
+  .separator{text-align:center;color:#aaa;font-size:.82rem;margin:8px 0;position:relative;}
+  .separator::before,.separator::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:#ddd;}
+  .separator::before{left:0}.separator::after{right:0}
+  .form-submit{width:100%;padding:14px;background:var(--green);color:white;font-family:'Bangers',cursive;font-size:1.4rem;letter-spacing:2px;border:3px solid var(--dark);border-radius:8px;cursor:pointer;box-shadow:4px 4px 0 var(--dark);transition:all .2s;}
+  .form-submit:hover{transform:translateY(-2px);box-shadow:6px 6px 0 var(--dark);}
+
+  .success-screen{text-align:center;padding:30px 20px;display:none;}
+  .success-screen.active{display:block;}
+  .success-emoji{font-size:4rem;animation:bounce .6s ease-in-out infinite alternate;display:block;margin-bottom:12px;}
+  @keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+
+  .disclaimer{background:#f5f5f5;border-top:3px dashed #ccc;text-align:center;padding:24px 20px;font-size:.78rem;color:#888;line-height:1.6;margin-top:40px;}
+  .disclaimer strong{color:var(--dark);}
+
+  @keyframes confettiDrop{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+  .confetti-piece{position:fixed;top:-20px;animation:confettiDrop linear forwards;pointer-events:none;z-index:9999;border-radius:2px;}
+</style>
+</head>
+<body>
+
+<div class="ticker-wrap">
+  <div class="ticker">🩴 BREAKING: BHANU WALKS IN SAI'S SLIPPERS AGAIN &nbsp;•&nbsp; HARSHA'S BACKUP SANDALS ALSO GONE &nbsp;•&nbsp; SANDEEP BHAI REFUSES COMMENT &nbsp;•&nbsp; BETTING STREAK: 0 WINS CONFIRMED &nbsp;•&nbsp; ROOM 807 IN CRISIS &nbsp;•&nbsp; DONATE NOW &nbsp;•&nbsp; 🩴 BREAKING: BHANU WALKS IN SAI'S SLIPPERS AGAIN &nbsp;•&nbsp; HARSHA'S BACKUP SANDALS ALSO GONE &nbsp;•&nbsp; SANDEEP BHAI REFUSES COMMENT &nbsp;•&nbsp; BETTING STREAK: 0 WINS CONFIRMED &nbsp;•&nbsp; ROOM 807 IN CRISIS &nbsp;•&nbsp; DONATE NOW &nbsp;•&nbsp;</div>
+</div>
+
+<div class="hero">
+  <div class="emergency-badge">🚨 HUMANITARIAN CRISIS 🚨</div>
+  <h1>Save <span>Bhanu's</span><br>Borrowed Feet 🦶</h1>
+  <p class="hero-sub">The Great Slipper Heist of Room 807, VNRVJIET</p>
+</div>
+
+<div class="live-banner">
+  <span><span class="live-dot"></span>&nbsp;LIVE</span>
+  <span>🩴 <span id="donorCount">0</span> BRAVE SOULS DONATED</span>
+  <span>💰 ₹<span id="totalAmt">0</span> RAISED</span>
+  <span>🎯 GOAL: ₹199</span>
+</div>
+
+<div class="photo-section">
+  <div class="photo-card">
+    <div class="photo-sticker">WEARING<br>SAI'S<br>SLIPPERS</div>
+    <img src="/mnt/user-data/uploads/1774803966600_image.png" alt="Bhanu Prakash">
+    <p class="photo-caption">Bhanu Prakash<br>Gazing at the future his slippers could have had 👀</p>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="section-title">📊 The Cold Hard Facts</div>
+  <div class="stats-grid">
+    <div class="stat-card"><span class="stat-num">₹0</span><span class="stat-label">Own slippers ever purchased</span></div>
+    <div class="stat-card"><span class="stat-num">2</span><span class="stat-label">Roommates' slippers hijacked daily</span></div>
+    <div class="stat-card"><span class="stat-num">0/∞</span><span class="stat-label">Bets ever won (career total)</span></div>
+    <div class="stat-card"><span class="stat-num">807</span><span class="stat-label">Room number of suffering</span></div>
+  </div>
+
+  <div class="section-title">📖 The Full Tragic Tale</div>
+  <div class="story-box">
+    <p>Friends, residents of VNRVJIET, and citizens of the internet — we bring before you a crisis of <span class="hl">international footwear significance</span>. A CSE student named <span class="hl">Bhanu Prakash</span> has, for the entirety of his college existence, refused — <em>actively, consciously refused</em> — to spend ₹150 on his own slippers.</p>
+    <p>Now, you might think: surely he walks barefoot then? <strong>No.</strong> That would require self-awareness. Instead, every single morning, Bhanu slides his feet directly into the slippers of his roommates — <span class="hl">Sai</span> and <span class="hl">Harsha</span> — without asking, without guilt, and without any visible remorse. Sai once hid his slippers under his mattress. They were gone by 7:45am. Nobody saw anything. The CCTV was mysteriously blurry.</p>
+    <p>Harsha, a man of infinite suffering, attempted to secure his slippers with a luggage lock. Bhanu simply borrowed Sai's that day. The system is adaptive. The system is Bhanu.</p>
+    <p>Now you might ask — does he have family who can intervene? Enter <span class="hl">Sandeep</span>, Bhanu's brother, described by all who know them as his "beloved brother" — a title both would violently contest in court. They share a bond unique to siblings who <strong>genuinely cannot stand each other</strong> yet call one another daily to argue about things that happened in 2019.</p>
+    <p>Sandeep has sent money for necessities before. That money went to a cricket betting app within 47 minutes. Sandeep has not sent money since. He says "whatever" when asked about Bhanu's slippers. That "whatever" contained multitudes of pain.</p>
+    <p>Bhanu has money for biryani, data packs, IPL betting, more IPL betting, and a subscription to something no one can identify. But ₹150 for footwear? <strong>Somehow, cosmically, impossible.</strong> Today we change that. Today we give Bhanu's feet — and Sai's slippers — the justice they deserve.</p>
+  </div>
+
+  <div class="section-title">👥 Witness Testimonies</div>
+  <div class="witnesses">
+    <div class="witness-card">
+      <span class="role">🛌 Roommate #1 – Primary Victim</span>
+      <h4>Harsha</h4>
+      <p>"I put a lock on my rack. He went to Sai's side. I have nothing left. Please help me. Please help us all."</p>
+    </div>
+    <div class="witness-card">
+      <span class="role">🛌 Roommate #2 – Also Victim</span>
+      <h4>Sai</h4>
+      <p>"I woke up at 6am. They were already gone. He was back by 7. We don't talk about it. It's like a ghost. A slipper ghost."</p>
+    </div>
+    <div class="witness-card">
+      <span class="role">👨‍👦 Beloved Brother™ (Disputed)</span>
+      <h4>Sandeep Bhai</h4>
+      <p>"He is not my responsibility. I gave him money once. ONCE. Also don't tell him I said this. Also please buy him slippers."</p>
+    </div>
+  </div>
+
+  <div class="section-title">🎰 Official Betting Hall of Shame</div>
+  <table class="bet-table">
+    <thead><tr><th>Match / Event</th><th>Bhanu's Confident Prediction</th><th>Result</th><th>Damage</th></tr></thead>
+    <tbody>
+      <tr><td>IPL 2024 – MI vs CSK</td><td>"MI wins. 100%. Trust me."</td><td class="loss">❌ LOSS</td><td class="loss">-₹200</td></tr>
+      <tr><td>IPL 2024 – RCB vs KKR</td><td>"RCB definitely bro"</td><td class="loss">❌ LOSS</td><td class="loss">-₹150</td></tr>
+      <tr><td>Room 807 Carrom vs Harsha</td><td>"Easy win"</td><td class="loss">❌ LOSS</td><td class="loss">-₹50 + pride</td></tr>
+      <tr><td>Rain check ("won't rain")</td><td>Left home in Sai's slippers</td><td class="loss">❌ SOAKED</td><td class="loss">Sai's slippers destroyed</td></tr>
+      <tr><td>Exam bet ("scoring 80+")</td><td>"Definitely above 80"</td><td class="loss">❌ LOSS</td><td class="loss">-₹100 + self-respect</td></tr>
+      <tr><td>Any bet, ever, in history</td><td>Anything at all</td><td class="win">✅ ???</td><td class="win">Alleged once. Unverified.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">💰 Live Fundraiser Progress</div>
+  <div class="progress-section">
+    <div class="progress-title">🎯 Goal: ₹199 (Slippers + Chai for Sai & Harsha)</div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressBar" style="width:2%">0%</div>
+    </div>
+    <div class="progress-meta">
+      <span>₹<span id="progressRaised">0</span> raised</span>
+      <span><span id="progressPct">0</span>% of ₹199 goal</span>
+    </div>
+    <p style="font-size:.82rem;opacity:.6;margin-top:10px;">⚠️ Bhanu has NOT been told about this fundraiser. Funds go directly to slipper purchase supervised by Sai & Harsha.</p>
+  </div>
+
+  <div class="section-title">🎁 Donation Tiers</div>
+  <div class="tiers">
+    <div class="tier" onclick="openDonateModal(10)">
+      <span class="tier-emoji">🪨</span><span class="tier-amount">₹10</span>
+      <span class="tier-name">Pebble Protector</span>
+      <span class="tier-desc">Right to say "I tried" when you next see him in Sai's footwear</span>
+    </div>
+    <div class="tier" onclick="openDonateModal(50)">
+      <span class="tier-emoji">🩴</span><span class="tier-amount">₹50</span>
+      <span class="tier-name">Sole Savior</span>
+      <span class="tier-desc">Name written on the slipper box in permanent marker by Harsha</span>
+    </div>
+    <div class="tier" onclick="openDonateModal(150)">
+      <span class="tier-emoji">👑</span><span class="tier-amount">₹150</span>
+      <span class="tier-name">The Hero</span>
+      <span class="tier-desc">Full Bata sponsorship. Bhanu greets you first for one week straight</span>
+    </div>
+    <div class="tier" onclick="openDonateModal(500)">
+      <span class="tier-emoji">🏆</span><span class="tier-amount">₹500</span>
+      <span class="tier-name">Legendary Donor</span>
+      <span class="tier-desc">Slippers purchased AND padlocked. Sandeep sends a thank you note (probably angry)</span>
+    </div>
+  </div>
+
+  <button class="donate-btn" onclick="openDonateModal(null)">🩴 DONATE TO BHANU'S FEET NOW 🩴</button>
+  <p style="text-align:center;font-size:.85rem;color:#888;margin-bottom:40px;">Sai and Harsha personally supervise every purchase</p>
+
+  <div class="section-title">🏅 Wall of Heroes</div>
+  <div class="donors-list" id="donorsList">
+    <div class="empty-donors" id="emptyMsg">😢 No donations yet.<br>Be the first hero Bhanu absolutely does not deserve.</div>
+  </div>
+
+</div>
+
+<div class="disclaimer">
+  <strong>⚠️ PARODY DISCLAIMER:</strong> This is a joke fundraiser made with great love and mild cruelty.<br>
+  If you actually pay, you are a certified legend. Proceeds → one pair of slippers, supervised by Sai &amp; Harsha.<br>
+  Sandeep has been briefed. He said "whatever." That means he cares.<br><br>
+  <strong>VNRVJIET • CSE • Room 807 • Bhanu, Sai, Harsha &amp; Sandeep Productions™</strong><br>
+  <em>"United by suffering. Divided by slippers."</em>
+</div>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modalOverlay" onclick="overlayClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2>🩴 Donate for Bhanu's Feet</h2>
+        <p style="font-size:.84rem;margin-top:4px;font-family:'Comic Neue',cursive;opacity:.8;">Real UPI • Parody cause • 100% goes to slippers</p>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabUpi" onclick="switchTab('upi')">📱 UPI Scanner</button>
+        <button class="tab-btn" id="tabForm" onclick="switchTab('form')">📝 Log My Donation</button>
+      </div>
+
+      <!-- UPI TAB -->
+      <div id="upiTab" class="upi-section">
+        <div class="qr-frame">
+          <div class="qr-inner">
+            <!-- REPLACE THIS IMAGE SRC WITH YOUR ACTUAL UPI QR CODE IMAGE -->
+            <!-- e.g. <img src="your-upi-qr.png" style="width:100%;height:100%;object-fit:contain;"> -->
+            <!-- Placeholder QR graphic -->
+            <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;padding:8px;">
+              <rect x="8" y="8" width="54" height="54" fill="none" stroke="#000" stroke-width="5"/>
+              <rect x="18" y="18" width="34" height="34" fill="#000"/>
+              <rect x="118" y="8" width="54" height="54" fill="none" stroke="#000" stroke-width="5"/>
+              <rect x="128" y="18" width="34" height="34" fill="#000"/>
+              <rect x="8" y="118" width="54" height="54" fill="none" stroke="#000" stroke-width="5"/>
+              <rect x="18" y="128" width="34" height="34" fill="#000"/>
+              <rect x="72" y="8" width="9" height="9" fill="#000"/>
+              <rect x="86" y="8" width="9" height="9" fill="#000"/>
+              <rect x="100" y="8" width="9" height="9" fill="#000"/>
+              <rect x="72" y="22" width="9" height="9" fill="#000"/>
+              <rect x="92" y="22" width="9" height="9" fill="#000"/>
+              <rect x="72" y="36" width="9" height="9" fill="#000"/>
+              <rect x="86" y="36" width="9" height="9" fill="#000"/>
+              <rect x="100" y="36" width="9" height="9" fill="#000"/>
+              <rect x="8" y="72" width="9" height="9" fill="#000"/>
+              <rect x="22" y="72" width="9" height="9" fill="#000"/>
+              <rect x="40" y="72" width="9" height="9" fill="#000"/>
+              <rect x="54" y="72" width="9" height="9" fill="#000"/>
+              <rect x="72" y="72" width="9" height="9" fill="#000"/>
+              <rect x="86" y="72" width="9" height="9" fill="#000"/>
+              <rect x="100" y="72" width="9" height="9" fill="#000"/>
+              <rect x="118" y="72" width="9" height="9" fill="#000"/>
+              <rect x="136" y="72" width="9" height="9" fill="#000"/>
+              <rect x="154" y="72" width="9" height="9" fill="#000"/>
+              <rect x="8" y="86" width="9" height="9" fill="#000"/>
+              <rect x="36" y="86" width="9" height="9" fill="#000"/>
+              <rect x="58" y="86" width="9" height="9" fill="#000"/>
+              <rect x="80" y="86" width="9" height="9" fill="#000"/>
+              <rect x="100" y="86" width="9" height="9" fill="#000"/>
+              <rect x="122" y="86" width="9" height="9" fill="#000"/>
+              <rect x="144" y="86" width="9" height="9" fill="#000"/>
+              <rect x="162" y="86" width="9" height="9" fill="#000"/>
+              <rect x="8" y="100" width="9" height="9" fill="#000"/>
+              <rect x="26" y="100" width="9" height="9" fill="#000"/>
+              <rect x="46" y="100" width="9" height="9" fill="#000"/>
+              <rect x="68" y="100" width="9" height="9" fill="#000"/>
+              <rect x="88" y="100" width="9" height="9" fill="#000"/>
+              <rect x="110" y="100" width="9" height="9" fill="#000"/>
+              <rect x="130" y="100" width="9" height="9" fill="#000"/>
+              <rect x="152" y="100" width="9" height="9" fill="#000"/>
+              <rect x="72" y="118" width="9" height="9" fill="#000"/>
+              <rect x="90" y="118" width="9" height="9" fill="#000"/>
+              <rect x="108" y="118" width="9" height="9" fill="#000"/>
+              <rect x="72" y="132" width="9" height="9" fill="#000"/>
+              <rect x="94" y="138" width="9" height="9" fill="#000"/>
+              <rect x="114" y="132" width="9" height="9" fill="#000"/>
+              <rect x="72" y="150" width="9" height="9" fill="#000"/>
+              <rect x="86" y="148" width="9" height="9" fill="#000"/>
+              <rect x="104" y="150" width="9" height="9" fill="#000"/>
+              <rect x="72" y="163" width="9" height="9" fill="#000"/>
+              <rect x="90" y="163" width="9" height="9" fill="#000"/>
+              <rect x="108" y="163" width="9" height="9" fill="#000"/>
+              <rect x="126" y="118" width="9" height="9" fill="#000"/>
+              <rect x="148" y="128" width="9" height="9" fill="#000"/>
+              <rect x="164" y="118" width="9" height="9" fill="#000"/>
+              <rect x="136" y="144" width="9" height="9" fill="#000"/>
+              <rect x="158" y="144" width="9" height="9" fill="#000"/>
+              <rect x="126" y="158" width="9" height="9" fill="#000"/>
+              <rect x="148" y="158" width="9" height="9" fill="#000"/>
+              <rect x="166" y="154" width="9" height="9" fill="#000"/>
+              <rect x="126" y="170" width="9" height="9" fill="#000"/>
+              <rect x="150" y="170" width="9" height="9" fill="#000"/>
+              <rect x="166" y="168" width="9" height="9" fill="#000"/>
+              <rect x="78" y="78" width="24" height="24" rx="4" fill="#FFE600" stroke="#000" stroke-width="2"/>
+              <text x="90" y="95" text-anchor="middle" font-size="14">🩴</text>
+            </svg>
+          </div>
+          <p style="font-size:.78rem;color:#bbb;margin-bottom:2px;">⬆️ Replace with your actual UPI QR image</p>
+        </div>
+        <div class="upi-id-box" id="upiIdDisplay">yourname@upi</div>
+        <p class="upi-note">
+          Scan using PhonePe · GPay · Paytm · BHIM · any UPI app<br>
+          <strong>Add note:</strong> "Bhanu Slipper Fund 🩴"<br><br>
+          After paying → click <strong>Log My Donation</strong> to get on the Wall of Heroes!
+        </p>
+        <br>
+        <button class="form-submit" style="background:var(--blue);" onclick="switchTab('form')">✅ I Paid! Log My Name →</button>
+      </div>
+
+      <!-- FORM TAB -->
+      <div id="formTab" style="display:none;">
+        <div id="formWrap">
+          <div class="form-group">
+            <label>💸 Amount Donated</label>
+            <div class="amount-grid">
+              <div class="amount-pill" onclick="pickAmt(10)">₹10</div>
+              <div class="amount-pill" onclick="pickAmt(20)">₹20</div>
+              <div class="amount-pill" onclick="pickAmt(50)">₹50</div>
+              <div class="amount-pill" onclick="pickAmt(100)">₹100</div>
+              <div class="amount-pill" onclick="pickAmt(150)">₹150</div>
+              <div class="amount-pill" onclick="pickAmt(500)">₹500</div>
+            </div>
+            <div class="separator">or enter custom</div>
+            <input type="number" id="donateAmt" placeholder="₹ Custom amount" min="1">
+          </div>
+          <div class="form-group">
+            <label>👤 Your Name (shown on Wall of Heroes)</label>
+            <input type="text" id="donorNameInput" placeholder="e.g. Sai (finally got justice)">
+          </div>
+          <div class="form-group">
+            <label>💬 Message to Bhanu (optional)</label>
+            <textarea id="donorMsgInput" rows="2" placeholder="e.g. Buy slippers not bet credits bro"></textarea>
+          </div>
+          <button class="form-submit" onclick="submitDonation()">🩴 ADD ME TO THE WALL OF HEROES!</button>
+          <p style="font-size:.76rem;color:#bbb;text-align:center;margin-top:8px;">Make sure you've actually paid via UPI before logging!</p>
+        </div>
+        <div class="success-screen" id="successScreen">
+          <span class="success-emoji">🎉</span>
+          <h2 style="font-family:'Bangers',cursive;font-size:2.2rem;letter-spacing:2px;margin-bottom:10px;">YOU ARE A LEGEND!</h2>
+          <p style="color:#555;margin-bottom:20px;">Bhanu's feet thank you.<br>Sai's slippers thank you.<br>Harsha is weeping with relief.</p>
+          <button class="form-submit" style="background:var(--orange);" onclick="closeModal()">Close & See Wall of Heroes</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'bhanufund_v3';
+const GOAL = 199;
+let donors = [];
+
+function loadDonors() {
+  try { donors = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) { donors = []; }
+  render(); updateUI();
+}
+function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(donors)); }
+
+function render() {
+  const list = document.getElementById('donorsList');
+  const empty = document.getElementById('emptyMsg');
+  if (!donors.length) { list.innerHTML = ''; list.appendChild(empty); empty.style.display='block'; return; }
+  empty.style.display = 'none';
+  list.innerHTML = [...donors].reverse().map(d => `
+    <div class="donor-item">
+      <div class="donor-row"><span class="donor-name">🦸 ${esc(d.name)}</span><span class="donor-amount">₹${d.amount}</span></div>
+      ${d.msg ? `<div class="donor-msg">"${esc(d.msg)}"</div>` : ''}
+      <div class="donor-time">${d.time}</div>
+    </div>`).join('');
+}
+
+function updateUI() {
+  const total = donors.reduce((s,d)=>s+Number(d.amount),0);
+  const count = donors.length;
+  document.getElementById('donorCount').textContent = count;
+  document.getElementById('totalAmt').textContent = total;
+  document.getElementById('progressRaised').textContent = total;
+  const pct = Math.min(100, Math.round(total/GOAL*100));
+  document.getElementById('progressPct').textContent = pct;
+  const bar = document.getElementById('progressBar');
+  bar.style.width = Math.max(pct,2)+'%';
+  bar.textContent = pct+'%';
+}
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// Modal
+function openDonateModal(amt) {
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+  switchTab('upi');
+  document.getElementById('successScreen').classList.remove('active');
+  document.getElementById('formWrap').style.display='block';
+  if (amt) { pickAmt(amt); document.getElementById('donateAmt').value = amt; }
+}
+function closeModal() { document.getElementById('modalOverlay').classList.remove('active'); document.body.style.overflow=''; }
+function overlayClick(e) { if(e.target===document.getElementById('modalOverlay')) closeModal(); }
+function switchTab(t) {
+  document.getElementById('upiTab').style.display = t==='upi'?'block':'none';
+  document.getElementById('formTab').style.display = t==='form'?'block':'none';
+  document.getElementById('tabUpi').classList.toggle('active', t==='upi');
+  document.getElementById('tabForm').classList.toggle('active', t==='form');
+}
+function pickAmt(v) {
+  document.getElementById('donateAmt').value = v;
+  document.querySelectorAll('.amount-pill').forEach(p => p.classList.toggle('selected', p.textContent==='₹'+v));
+}
+
+function submitDonation() {
+  const name = document.getElementById('donorNameInput').value.trim();
+  const amount = parseInt(document.getElementById('donateAmt').value);
+  const msg = document.getElementById('donorMsgInput').value.trim();
+  if (!name) { alert('Enter your name, hero!'); return; }
+  if (!amount || amount < 1) { alert('Enter a valid amount!'); return; }
+  const now = new Date();
+  donors.push({ name, amount, msg, time: now.toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}) });
+  save(); render(); updateUI();
+  document.getElementById('formWrap').style.display='none';
+  document.getElementById('successScreen').classList.add('active');
+  confetti();
+  document.getElementById('donorNameInput').value='';
+  document.getElementById('donateAmt').value='';
+  document.getElementById('donorMsgInput').value='';
+  document.querySelectorAll('.amount-pill').forEach(p=>p.classList.remove('selected'));
+}
+
+function confetti() {
+  const colors=['#FFE600','#FF2D2D','#FF6B00','#00C853','#3B82F6','#A855F7'];
+  for(let i=0;i<80;i++){
+    const p=document.createElement('div');
+    p.className='confetti-piece';
+    p.style.cssText=`left:${Math.random()*100}vw;background:${colors[~~(Math.random()*colors.length)]};width:${Math.random()*10+6}px;height:${Math.random()*10+6}px;animation-duration:${Math.random()*2+2}s;animation-delay:${Math.random()*.6}s;`;
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),5000);
+  }
+}
+
+window.addEventListener('load',()=>{ loadDonors(); setTimeout(updateUI,600); });
+</script>
+</body>
+</html>
